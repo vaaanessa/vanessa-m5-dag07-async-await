@@ -5,33 +5,51 @@ import type { Ratt, Tillstand } from "./typer";
 
 // 1. Hämta hela menyn (använd hamtaMenyFranServer med 10 ms). Returnerar menyn.
 export async function hamtaMeny(): Promise<Ratt[]> {
-  // TODO
+  const meny = await hamtaMenyFranServer(10);
+  return meny;
 }
 
 // 2. Hämta namnet på en rätt (hamtaRattFranServer(id, 10)). Okänt id: låt felet följa med (fånga det inte).
 export async function hamtaRattNamn(id: number): Promise<string> {
-  // TODO
+  const ratt = await hamtaRattFranServer(id, 10);
+  return ratt.namn;
 }
 
 // 3. Som 2, men om något går fel returnerar funktionen null istället för att kasta fel (try/catch).
 export async function hamtaRattEllerNull(id: number): Promise<Ratt | null> {
-  // TODO
+  try {
+    const ratt = await hamtaRattFranServer(id, 10);
+    return ratt;
+  } catch {
+    return null;
+  }
 }
 
 // 4. Hämta två rätter EFTER varandra (await, sedan await). Returnerar [ratt1, ratt2]. ms är väntetiden per anrop.
-export async function hamtaTvaRatterEfterVarandra(id1: number, id2: number, ms: number = 100): Promise<Ratt[]> {
+export async function hamtaTvaRatterEfterVarandra(
+  id1: number,
+  id2: number,
+  ms: number = 100,
+): Promise<Ratt[]> {
   // TODO
 }
 
 // 5. Samma sak, men båda ANROPEN startas samtidigt (Promise.all). Ska gå dubbelt så snabbt.
-export async function hamtaTvaRatterParallellt(id1: number, id2: number, ms: number = 100): Promise<Ratt[]> {
+export async function hamtaTvaRatterParallellt(
+  id1: number,
+  id2: number,
+  ms: number = 100,
+): Promise<Ratt[]> {
   // TODO
 }
 
 // 6. Försök upp till maxForsok gånger. anropFn är en funktion som returnerar en promise.
 //    Lyckas något försök: returnera resultatet. Misslyckas alla: kasta det SISTA felet.
 //    Tips: en for-loop med try/catch inuti, och spara det senaste felet i en variabel.
-export async function hamtaMedForsok<T>(anropFn: () => Promise<T>, maxForsok: number): Promise<T> {
+export async function hamtaMedForsok<T>(
+  anropFn: () => Promise<T>,
+  maxForsok: number,
+): Promise<T> {
   // TODO
 }
 
@@ -47,6 +65,9 @@ export function medTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 //      { typ: "klar", ratter: [...] }          om listan har innehåll
 //      { typ: "tomt" }                         om listan är tom
 //      { typ: "fel", meddelande: "..." }       om hamtaFn misslyckas (felets message)
-export async function laddaMeny(hamtaFn: () => Promise<Ratt[]>, vidTillstand: (tillstand: Tillstand) => void): Promise<void> {
+export async function laddaMeny(
+  hamtaFn: () => Promise<Ratt[]>,
+  vidTillstand: (tillstand: Tillstand) => void,
+): Promise<void> {
   // TODO
 }
